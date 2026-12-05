@@ -2,6 +2,7 @@
 using Raylib_cs;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Numerics;
 using System.Text;
 
@@ -34,7 +35,10 @@ namespace BlastyBird
         #region Overrides
         public override void Update(float delta)
         {
-            
+            YVelocity += 15;
+            if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space)) YVelocity = -500;
+
+            Location = Location.Move(Go.Down, YVelocity * delta);
         }
 
         public override void Draw(float delta)
@@ -47,6 +51,8 @@ namespace BlastyBird
         #region Properties
         public Vector2 Location { get; set; }
         public AnimatedTilesSprite Body { get; set; }
+
+        public float YVelocity { get; set; }
         #endregion
     }
 }
